@@ -1,0 +1,2 @@
+El diagrama representa la arquitectura de monolito modular del Sistema Integral de Gestión Turística de Huamanga, organizada en tres capas: presentación, lógica de negocio y acceso a datos. Cada módulo gestiona una funcionalidad específica, como usuarios, servicios turísticos, atractivos, eventos y rutas. El backend utiliza Node.js y Express, mientras que PostgreSQL almacena la información. Además, contempla la integración con servicios externos de mapas y el uso opcional de Redis para mejorar el rendimiento.
+![enfoque](../../img/estilo.png)

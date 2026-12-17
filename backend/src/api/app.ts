@@ -3,15 +3,23 @@ import express from "express";
 import cors from "cors";
 import routes from "./routes";
 
+import swaggerUi from "swagger-ui-express";
+import swaggerSpec from "../config/swagger";
+
 const app = express();
 
 // Orígenes permitidos para acceder al backend
-const origenesPermitidos = (
-  process.env.FRONTEND_URL || "http://localhost:5173"
-)
-  .split(",")
-  .map((origen) => origen.trim())
-  .filter(Boolean);
+
+const origenesPermitidos = [
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "https://turismo-huamanga.vercel.app",
+  ...(process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((origen) => origen.trim())
+    .filter(Boolean),
+];
+
 
 // Configuración de CORS
 app.use(
@@ -33,7 +41,21 @@ app.use(express.json());
 // Interpretar formularios
 app.use(express.urlencoded({ extended: true }));
 
-// Rutas principales
+// Documentación Swagger
+app.use(
+  "/api/docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    customSiteTitle: "API - Turismo Huamanga",
+  })
+);
+
+// Especificación OpenAPI en formato JSON
+app.get("/api/docs.json", (_req, res) => {
+  res.json(swaggerSpec);
+});
+
+// Rutas principales de la API
 app.use("/api", routes);
 
 export default app;
